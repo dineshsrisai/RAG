@@ -43,7 +43,7 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
 
     return agent
 
-def ask(agent, question: str) -> str:
-    """Ask the agent a question and return its final answer as plain text."""
-    response = agent.invoke({"messages": [{"role": "user", "content": question}]})
+def ask(agent, question: str, history: list | None = None) -> str:
+    messages = (history or []) + [{"role": "user", "content": question}]
+    response = agent.invoke({"messages": messages})
     return response["messages"][-1].content
